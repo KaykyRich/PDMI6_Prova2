@@ -1,0 +1,21 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp1.ViewModel"
+             x:Class="MauiApp1.View.TaskDetailPage">
+  
+    <StackLayout Padding="10">
+        <Label Text="Título" FontSize="Medium"/>
+        <Label Text="{Binding Task.Title}" FontSize="Large"/>
+
+        <Label Text="Descrição" FontSize="Medium"/>
+        <Label Text="{Binding Task.Description}" FontSize="Large"/>
+
+        <Label Text="Data de Criação" FontSize="Medium"/>
+        <Label Text="{Binding Task.CreationDate, StringFormat='{0:dd/MM/yyyy}'}" FontSize="Large"/>
+
+        <Label Text="Prioridade" FontSize="Medium"/>
+        <Label Text="{Binding Task.Priority}" FontSize="Large"/>
+        
+        <Button Text="Editar" Command="{Binding EditCommand}"/>
+    </StackLayout>
+</ContentPage>

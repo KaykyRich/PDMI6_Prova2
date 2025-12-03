@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp1.ViewModel"
+             x:Class="MauiApp1.View.AddTaskPage"
+             Title="AddTaskPage">
+    <ContentPage.BindingContext>
+        <vm:AddTaskPageViewModel/>
+    </ContentPage.BindingContext>
+    <StackLayout Padding="10">
+        <Label Text="Título" />
+        <Entry Text="{Binding NewTask.Title}" />
+
+        <Label Text="Descrição"/>
+        <Entry Text="{Binding NewTask.Description}"/>
+
+        <Label Text="Data de Criação" />
+        <DatePicker Date="{Binding NewTask.CreationDate}"/>
+
+        <Label Text="Prioridade"/>
+        <Picker ItemsSource="{Binding Priorities}" SelectedItem="{Binding NewTask.Priority}" />
+
+        <Button Text="Salvar" Command="{Binding SaveCommand}" />
+        <Button Text="Cancelar" Command="{Binding CancelCommand}" />
+    </StackLayout>
+</ContentPage>

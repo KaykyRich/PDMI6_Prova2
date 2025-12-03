@@ -1,0 +1,31 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp1.ViewModel"
+             x:Class="MauiApp1.View.TaskPage"
+             x:Name="taskPage">
+    <ContentPage.BindingContext>
+        <vm:TaskPageViewModel />
+    </ContentPage.BindingContext>
+    <StackLayout>
+        <Button Text="Adicionar Tarefa" Command="{Binding AddTaskCommand}" />
+        <ListView ItemsSource="{Binding Tasks}" ItemTapped="OnTaskItemTapped">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <StackLayout Orientation="Horizontal" Padding="5">
+                            <Label Text="{Binding Title}" VerticalOptions="Center" HorizontalOptions="StartAndExpand"/>
+                            <Label Text="{Binding Description}" VerticalOptions="Center" HorizontalOptions="CenterAndExpand"/>
+                            <Button Text="Excluir" 
+                                BackgroundColor="Yellow" 
+                                TextColor="White" 
+                                Command="{Binding Source={x:Reference taskPage}, Path=BindingContext.DeleteCommand}" 
+                                CommandParameter="{Binding}" 
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>          
+                        </StackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackLayout>
+</ContentPage>
